@@ -248,17 +248,48 @@
       </div>
       <a href="rapport_numesys.pdf" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition px-6 py-3 rounded-lg shadow-lg whitespace-nowrap">Consulter le PDF</a>
     </section>
-    <!-- AUTRES AFFAIRES : décommente et complète pour présenter brièvement les autres projets
+
+    <!-- AUTRES PROJETS RÉALISÉS -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-slate-900 border-b border-slate-100 pb-3">Autres Affaires Traitées</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2">
-          <h3 class="font-bold text-slate-900">Titre de l'affaire</h3>
-          <p class="text-xs text-slate-600 text-justify">Description courte : objectif, type d'analyse, résultat.</p>
+      <div class="border-b border-slate-100 pb-3">
+        <h2 class="text-2xl font-bold text-slate-900">Exemples d'Autres Projets Réalisés</h2>
+        <p class="text-sm text-slate-500 mt-1">En plus des deux études détaillées ci-dessus, voici deux autres affaires traitées pendant le stage, avec chacune une contrainte de dimensionnement propre.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4 hover:shadow-md hover:border-cyan-300 transition">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-cyan-50 text-cyan-700 border border-cyan-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Domaine chimie</span>
+            <span class="bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Équipement sous pression</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Sécheur-mélangeur</h3>
+          <p class="text-sm text-slate-600 text-justify">Analyse par éléments finis d'un sécheur-mélangeur du domaine de la chimie. Particularité de l'affaire : l'équipement est sous pression, donc le dimensionnement est conduit <strong>en respectant le CODAP</strong>.</p>
+          <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-5">
+            <li>Contraintes calculées comparées à l'admissible <em>f</em> du CODAP, selon la zone étudiée (locale ou courante) et le type de contrainte (membrane, membrane + flexion).</li>
+            <li>Modèle sous FEMAP, résolution avec NX Nastran.</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 pt-1 text-[11px] text-slate-500">
+            <span class="px-2 py-0.5 rounded bg-slate-50 border border-slate-200">CODAP</span>
+            <span class="px-2 py-0.5 rounded bg-slate-50 border border-slate-200">FEMAP / NX Nastran</span>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4 hover:shadow-md hover:border-cyan-300 transition">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-cyan-50 text-cyan-700 border border-cyan-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Domaine nucléaire</span>
+            <span class="bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Analyse sismique</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Banc d'expérimentation sur site nucléaire</h3>
+          <p class="text-sm text-slate-600 text-justify">Vérification d'un banc d'expérimentation installé sur un site nucléaire. L'étude porte sur la tenue au séisme, par <strong>analyse sismique en méthode spectrale</strong>.</p>
+          <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-5">
+            <li>Méthode spectrale : à partir de spectres d'accélération (couples accélération / fréquence), on obtient les majorants des contraintes et des déplacements.</li>
+            <li>Modèle sous FEMAP, résolution avec NX Nastran (analyse modale puis spectrale).</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 pt-1 text-[11px] text-slate-500">
+            <span class="px-2 py-0.5 rounded bg-slate-50 border border-slate-200">Méthode spectrale</span>
+            <span class="px-2 py-0.5 rounded bg-slate-50 border border-slate-200">FEMAP / NX Nastran</span>
+          </div>
         </div>
       </div>
     </section>
-    -->
   </main>
 
   <footer class="bg-slate-900 text-slate-400 text-center py-12 border-t border-slate-800">
