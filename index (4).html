@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tom Fournier — Portfolio Ingénieur Mécanique / Calcul de Structures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Défilement fluide lors du clic sur le menu */
+    html { scroll-behavior: smooth; }
+
+    /* =====================================================
+       EN-TÊTE (même univers visuel que les pages de détail)
+       ===================================================== */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      box-sizing: border-box;
+      margin: 0 0 32px;
+      padding: 52px 44px 44px;
+      color: #fff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #0f172a;
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, .25);
+    }
+    .hero::before {            /* motif de maillage */
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .10;
+      background-image:
+        linear-gradient(to right, #38bdf8 1px, transparent 1px),
+        linear-gradient(to bottom, #38bdf8 1px, transparent 1px);
+      background-size: 3rem 3rem;
+    }
+    .hero .glow {
+      position: absolute; z-index: -1; width: 24rem; height: 24rem;
+      border-radius: 50%; filter: blur(64px); pointer-events: none;
+    }
+    .hero .glow-a { top: -10rem; right: -8rem; background: #06b6d4; opacity: .20; }
+    .hero .glow-b { bottom: -11rem; left: -9rem; background: #2563eb; opacity: .16; }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .hero-text { flex: 1 1 auto; min-width: 0; }
+
+    .hero .hero-badge {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 5px 14px;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #22d3ee;
+      background: rgba(6, 182, 212, .10);
+      border: 1px solid rgba(6, 182, 212, .25);
+      border-radius: 999px;
+    }
+    .hero h1 {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-family: inherit;
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      color: #fff;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, #22d3ee, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero .hero-role {
+      margin: 16px 0 0;
+      max-width: 640px;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .hero .hero-role strong { color: #fff; font-weight: 600; }
+
+    .hero .hero-contact {
+      margin: 22px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero .hero-contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      font-size: .86rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      text-decoration: none;
+      background: rgba(30, 41, 59, .85);
+      border: 1px solid rgba(100, 116, 139, .45);
+      border-radius: 8px;
+      transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .hero .hero-contact a:hover { border-color: #22d3ee; background: rgba(8, 145, 178, .25); color: #fff; }
+    .hero .hero-contact svg { width: 15px; height: 15px; flex: none; stroke: #22d3ee; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Menu de navigation */
+    .hero .hero-nav {
+      margin: 28px 0 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(148, 163, 184, .22);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero .hero-nav a {
+      display: inline-block;
+      padding: 7px 14px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-decoration: none;
+      background: rgba(148, 163, 184, .10);
+      border: 1px solid rgba(148, 163, 184, .25);
+      border-radius: 999px;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .1s ease;
+    }
+    .hero .hero-nav a:hover { background: #0891b2; border-color: #22d3ee; color: #fff; transform: translateY(-1px); }
+    .hero .hero-nav a:active { transform: translateY(1px); }
+
+    /* Photo */
+    .hero .hero-photo { flex: none; }
+    .hero .hero-photo img {
+      display: block;
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid rgba(34, 211, 238, .65);
+      box-shadow: 0 0 0 8px rgba(34, 211, 238, .10), 0 24px 48px rgba(0, 0, 0, .45);
+    }
+
+    @media (max-width: 760px) {
+      .hero { padding: 32px 20px 30px; border-radius: 16px; }
+      .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
+      .hero .hero-photo img { width: 140px; height: 140px; }
+    }
+
+    /* =====================================================
+       CARTES PROJETS
+       ===================================================== */
+    #projects .pj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+      margin-top: 22px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    #projects .pj-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #334155;
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    #projects .pj-card:hover,
+    #projects .pj-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: #22d3ee;
+      box-shadow: 0 14px 30px rgba(8, 145, 178, .18);
+      outline: none;
+    }
+    #projects .pj-visual {
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      overflow: hidden;
+    }
+    #projects .pj-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #projects .pj-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px 22px 22px;
+    }
+    #projects .pj-kicker {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #0891b2;
+    }
+    #projects .pj-card h3 {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-family: inherit;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    #projects .pj-card p {
+      margin: 0;
+      font-size: .9rem;
+      line-height: 1.6;
+      color: #475569;
+    }
+    #projects .pj-tags {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 0;
+      padding: 0;
+    }
+    #projects .pj-tags li {
+      margin: 0;
+      padding: 3px 10px;
+      font-size: .72rem;
+      font-weight: 600;
+      color: #155e75;
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-radius: 999px;
+    }
+    #projects .pj-more {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: .88rem;
+      font-weight: 700;
+      color: #0891b2;
+    }
+    #projects .pj-card:hover .pj-more { color: #0e7490; }
+    #projects .pj-more span { display: inline-block; transition: transform .18s ease; }
+    #projects .pj-card:hover .pj-more span { transform: translateX(4px); }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== -->
+  <!--        EN-TÊTE        -->
+  <!-- ===================== -->
+  <div class="hero" role="banner">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-badge">Polytech Lyon — Ingénierie Mécanique</span>
+
+        <h1>Tom <span class="grad">Fournier</span></h1>
+
+        <p class="hero-role">
+          <strong>Ingénieur diplômé en génie mécanique</strong> — Calcul de structures, à la recherche d'un premier poste
+        </p>
+
+        <p class="hero-contact">
+          <a href="mailto:tom.fournier@etu.univ-lyon1.fr">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            tom.fournier@etu.univ-lyon1.fr
+          </a>
+          <a href="tel:+33781519650">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            +33 7 81 51 96 50
+          </a>
+          <!-- TODO : remplace par l'URL de ton profil LinkedIn -->
+          <a href="https://www.linkedin.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>
+            LinkedIn
+          </a>
+        </p>
+
+        <!-- BANDEAU DE NAVIGATION -->
+        <nav class="hero-nav" aria-label="Navigation du portfolio">
+          <a href="#intro">Introduction</a>
+          <a href="#profile">Profil</a>
+          <a href="#education">Formation</a>
+          <a href="#stage-numesys">Stage Calcul de Structures Numesys</a>
+          <a href="#stage-cdif">Stage CFD CDIF</a>
+          <a href="#stage-andrice">Stage Conception Andrice</a>
+          <a href="#projects">Projets</a>
+          <a href="#skills">Compétences</a>
+          <a href="#languages">Langues</a>
+        </nav>
+      </div>
+
+      <div class="hero-photo">
+        <img src="phototom.jpeg" alt="Tom Fournier" onerror="this.onerror=null;this.src='https://placehold.co/300x300/1e293b/ffffff?text=Tom+Fournier';">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== -->
+  <!--        INTRO          -->
+  <!-- ===================== -->
+  <section id="intro">
+    <h2>Introduction</h2>
+
+    <section>
+      <p>Bonjour et bienvenue ! Je m'appelle Tom Fournier et je suis diplômé ingénieur en Ingénierie Mécanique de Polytech Lyon.</p>
+      <p>Passionné par le calcul de structures, la modélisation par éléments finis, la mécanique des fluides (CFD) et la dynamique rapide des chocs, j'aime analyser des systèmes complexes pour dimensionner et valider des solutions techniques fiables.</p>
+      <p>Ce portfolio présente une sélection de mes projets académiques ainsi que mes expériences de stage : calcul de structures mécano-soudées, simulation CFD de turbines hydro-électriques et conception mécanique.</p>
+      <p>Je souhaite intégrer un bureau d'études ou un service calcul en tant qu'ingénieur calcul de structures. N'hésitez pas à parcourir mes réalisations ou à me contacter pour échanger.</p>
+    </section>
+  </section>
+
+  <!-- ===================== -->
+  <!--        PROFILE        -->
+  <!-- ===================== -->
+  <section id="profile">
+    <h2>Profil</h2>
+    <p>
+      Diplômé d'un cycle ingénieur en mécanique (Bac+5), je suis à la recherche d'un premier emploi en tant qu'ingénieur calcul de structures. Fort d'une solide expérience en modélisation par éléments finis, je souhaite mettre mes compétences au service de projets industriels complexes.
+    </p>
+  </section>
+
+  <!-- ===================== -->
+  <!--       FORMATION       -->
+  <!-- ===================== -->
+  <section id="education">
+    <h2>Formation</h2>
+
+    <div class="job-container" style="margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+      <div class="job-header">
+        <h3>2023 – 2026 : Diplôme d'ingénieur en Ingénierie Mécanique, Polytech Lyon (Cycle Ingénieur, 3 ans)</h3>
+      </div>
+      <ul class="job-tasks">
+        <li><strong>Spécialités :</strong> Écoulements complexes et polyphasiques, Turbomachines, Dynamique rapide des chocs.</li>
+        <li><strong>Enseignements :</strong> Mécanique du solide, des fluides, vibratoire, des structures et non linéaire, RDM, Thermodynamique, Acoustique, Simulation numérique.</li>
+        <li><strong>Projet industriel :</strong> Étude et conception (CAO, CFD, test en soufflerie) d'une éolienne à axe vertical.</li>
+        <li><strong>Projet de création d'entreprise</strong> en équipe.</li>
+      </ul>
+    </div>
+
+    <div class="job-container" style="margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+      <div class="job-header">
+        <h3>2021 – 2023 : Classe Universitaire Préparatoire aux Grandes Écoles, Université Claude Bernard Lyon 1</h3>
+      </div>
+      <ul class="job-tasks">
+        <li>Mathématiques, Physique (mécanique, électrostatique).</li>
+      </ul>
+    </div>
+
+    <div class="job-container" style="margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+      <div class="job-header">
+        <h3>Baccalauréat Général — Mention Bien</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== -->
+  <!--    WORK EXPERIENCE    -->
+  <!-- ===================== -->
+
+  <!-- STAGE 1 : NUMESYS -->
+  <section id="stage-numesys">
+    <h2>Stage de fin d'études — Numesys</h2>
+    <div class="job-container" style="margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+
+      <div class="job-header">
+        <h3>Stage de fin d'études, Calcul de Structures chez Numesys (Mars 2026 – Août 2026)</h3>
+        <a href="stage_numesys.html" class="details-btn">Détails</a>
+      </div>
+
+      <p class="job-objective">
+        <strong>Objectif du stage :</strong> Dimensionner et valider mécaniquement des structures mécano-soudées.
+      </p>
+
+      <ul class="job-tasks">
+        <li>
+          <strong>Dimensionnement & Validation :</strong> Dimensionnement et validation mécanique de structures mécano-soudées.
+        </li>
+        <li>
+          <strong>Documentation technique :</strong> Rédaction de notes de calculs.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STAGE 2 : CDIF -->
+  <section id="stage-cdif">
+    <h2>Stage — CDIF (Espagne)</h2>
+
+    <div class="job-container" style="margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+      <div class="job-header">
+        <h3>Stage CFD chez CDIF, Espagne (Mars 2025 – Juillet 2025)</h3>
+        <a href="stage_cdif.html" class="details-btn">Détails</a>
+      </div>
+
+      <p class="job-objective">
+        <strong>Objectif du stage :</strong> Préparer et réaliser des simulations CFD sur des turbines de centrales hydro-électriques.
+      </p>
+
+      <ul class="job-tasks">
+        <li>
+          <strong>Maillage :</strong> Développement et modification de maillages de turbines de centrales hydro-électriques.
+        </li>
+        <li>
+          <strong>Simulation :</strong> Réalisation de simulations CFD.
+        </li>
+        <li>
+          <strong>Environnement international :</strong> Stage réalisé en Espagne.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STAGE 3 : ANDRICE -->
+  <section id="stage-andrice">
+    <h2>Stage — Andrice</h2>
+
+    <div class="job-container" style="margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+      <div class="job-header">
+        <h3>Stage Conception chez Andrice (Juin 2024 – Juillet 2024)</h3>
+      </div>
+
+      <p class="job-objective">
+        <strong>Objectif du stage :</strong> Concevoir des pièces et assemblages mécaniques et produire la documentation technique associée.
+      </p>
+
+      <ul class="job-tasks">
+        <li>
+          Conception de pièces et assemblages via Solidworks (boîtier, support d'écran...).
+        </li>
+        <li>
+          Réalisation de nomenclatures (BOM) et de mises en plan.
+        </li>
+        <li>
+          Recherche de devis.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== -->
+  <!--        PROJECTS       -->
+  <!-- ===================== -->
+  <section id="projects">
+    <h2>Projets</h2>
+
+    <div class="pj-grid">
+
+      <!-- Projet 1 -->
+      <a class="pj-card" href="projet1.html">
+        <div class="pj-visual">
+          <img src="img_accueil/eolienne.svg" alt="Schéma d'une éolienne à axe vertical" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="pj-body">
+          <span class="pj-kicker">Projet industriel</span>
+          <h3>Éolienne à axe vertical</h3>
+          <p>Étude et conception d'une éolienne à axe vertical : CAO, simulation CFD et test en soufflerie.</p>
+          <ul class="pj-tags"><li>CAO</li><li>CFD</li><li>Soufflerie</li></ul>
+          <span class="pj-more">Voir le détail <span>→</span></span>
+        </div>
+      </a>
+
+      <!-- Projet 2 -->
+      <a class="pj-card" href="projet2.html">
+        <div class="pj-visual">
+          <img src="img_accueil/flambement.svg" alt="Cuve cylindrique mince et déformée de flambement" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="pj-body">
+          <span class="pj-kicker">Calcul de structures</span>
+          <h3>Analyse de flambement linéaire sous Nastran</h3>
+          <p>Modélisation par éléments finis (MSC Patran / Nastran) d'une cuve cylindrique mince de 12 m de hauteur et 4 m de diamètre : étude de convergence de maillage et comparaison de 7 cas de chargement (pression hydrostatique, poids propre, dépression).</p>
+          <ul class="pj-tags"><li>MSC Patran / Nastran</li><li>Flambement linéaire</li><li>Convergence de maillage</li></ul>
+          <span class="pj-more">Voir le détail <span>→</span></span>
+        </div>
+      </a>
+
+      <!-- Projet 3 -->
+      <a class="pj-card" href="projet3.html">
+        <div class="pj-visual">
+          <img src="img_accueil/ecoulements.svg" alt="Film liquide mince sur plan incliné et interface Level-Set" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="pj-body">
+          <span class="pj-kicker">Simulation numérique</span>
+          <h3>Écoulements complexes et polyphasiques</h3>
+          <p>Deux mini-projets numériques : film liquide mince sur plan incliné (volumes finis) et suivi d'interface par méthode Level-Set (comparaison de schémas d'advection).</p>
+          <ul class="pj-tags"><li>Volumes finis</li><li>Level-Set</li><li>WENO5 · RK4</li></ul>
+          <span class="pj-more">Voir le détail <span>→</span></span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===================== -->
+  <!--      COMPÉTENCES      -->
+  <!-- ===================== -->
+  <section id="skills" class="portfolio-section">
+    <div class="section-header-wrapper">
+      <h2>Compétences Techniques & Humaines</h2>
+    </div>
+
+    <div class="grid-container">
+      <!-- Catégorie : Simulation -->
+      <div class="category-block">
+        <h3 class="category-title">Simulation & Analyse</h3>
+
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Calcul de structures (éléments finis)</h4>
+          </div>
+          <p class="card-desc">FEMAP, NX Nastran, Patran, Workbench.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">CFD & maillage</h4>
+          </div>
+          <p class="card-desc">Fluent, Icem, Turbogrid.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Dynamique & mécanismes</h4>
+          </div>
+          <p class="card-desc">Adams View ; spécialité Dynamique rapide des chocs.</p>
+        </div>
+      </div>
+
+      <!-- Catégorie : CAO & Programmation -->
+      <div class="category-block">
+        <h3 class="category-title">CAO, Programmation & Bureautique</h3>
+
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Logiciels 3D</h4>
+          </div>
+          <p class="card-desc">Creo, Solidworks, Adams View.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Programmation</h4>
+          </div>
+          <p class="card-desc">Matlab, C, C++, Python.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Bureautique</h4>
+          </div>
+          <p class="card-desc">Pack Office.</p>
+        </div>
+      </div>
+
+      <!-- Catégorie : Soft Skills -->
+      <div class="category-block">
+        <h3 class="category-title">Compétences Humaines</h3>
+
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Travail en équipe & Communication</h4>
+          </div>
+          <p class="card-desc">Habitué au travail collaboratif sur des projets techniques en équipe.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Rigueur & Ouverture d'esprit</h4>
+          </div>
+          <p class="card-desc">Approche méthodique et curiosité face à de nouveaux problèmes techniques.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Gestion du temps & Autonomie</h4>
+          </div>
+          <p class="card-desc">Capacité à organiser son travail et à mener des tâches en autonomie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== -->
+  <!--        LANGUES        -->
+  <!-- ===================== -->
+  <section id="languages" class="portfolio-section">
+    <div class="section-header-wrapper">
+      <h2>Langues</h2>
+    </div>
+
+    <div class="grid-container">
+      <div class="category-block">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Français</h4>
+            <span class="badge badge-advanced">Langue maternelle</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-block">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Anglais</h4>
+            <span class="badge badge-advanced">Niveau C1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-block">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">Espagnol</h4>
+            <span class="badge badge-intermediate">Niveau B1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== -->
+  <!--        FOOTER         -->
+  <!-- ===================== -->
+  <footer>
+    <p>© Tom Fournier 2026</p>
+  </footer>
+
+</body>
+</html>
